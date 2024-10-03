@@ -26,16 +26,19 @@ def generated_templates(*templates_name, template_folder='source/templates'):
             print(f"Warning: {img_path} not found.")
     return _templates
 
-#'单模板单目标匹配算法'
-def match_template_single(img, template, threshold = 0.9, display=False):
+#'单模板单目标匹配算法' ！！！未测试
+def match_template_single(img, template_name, template_folder = "source/templates",threshold = 0.9, display=False):
     """
     这是一个模板匹配算法的实现，可以用来查找图像中的特定区域。
+    :param template_folder: 模板位置
     :param img: 图像
-    :param template: 模板
+    :param template_name: 模板名称
     :param threshold: 阈值，默认为0.97
     :param display: 是否显示匹配图像
     :return: 模板在图像中的位置（列表形式）
     """
+    template = f"{template_folder}/{template_name}"
+    template = cv2.imread(template)
     result = cv2.matchTemplate(img,template,cv2.TM_CCOEFF_NORMED)
     minvalue,maxvalue,minloc,maxloc = cv2.minMaxLoc(result)
     if maxvalue > threshold:
@@ -74,18 +77,20 @@ def match_template_multi(img, _templates, threshold=0.9, display=False):
     print("找不到匹配的模板")
     return None
 
-#'动态单模板单目标匹配算法'
-def match_template_single_dynamic(_template, interval_time = 0.2, run_time = 30, threshold=0.9):
+#'动态单模板单目标匹配算法' ！！！未测试
+def match_template_single_dynamic(template_name, template_folder = "source/templates", interval_time = 0.2, run_time = 30, threshold=0.9):
     """
     这是一个动态模板匹配算法
     """
+    template = f"{template_folder}/{template_name}"
+    template = cv2.imread(template)
     start_time = time.time()
     while True:
         if time.time() - start_time > run_time:
             print("匹配超时")
             return None
         img = np.array(capture_screen())
-        result = match_template_single(img, _template, threshold=threshold)
+        result = match_template_single(img, template, threshold=threshold)
         if result is not None:
             print(f"匹配成功，位置：{result}")
             return calculate_center(result)
