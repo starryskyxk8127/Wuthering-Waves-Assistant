@@ -1,4 +1,7 @@
 import cv2
+import time
+import numpy as np
+from interaction import*
 
 #'最基本的模板匹配算法'
 def match_template(img, template,threshold = 0.97 , display=False):
@@ -25,10 +28,7 @@ def match_template(img, template,threshold = 0.97 , display=False):
         print("找不到匹配的模板")
         return None
 
-import cv2
-import numpy as np
-import time
-
+#'多模板单目标匹配算法'
 def match_template_multi(img, _templates, threshold=0.97, display=False):
     """
     这是一个多目标模板匹配算法的实现，可以用来查找图像中的其中一个模板。
@@ -51,7 +51,6 @@ def match_template_multi(img, _templates, threshold=0.97, display=False):
     print("找不到匹配的模板")
     return None
 
-
 def generated_templates(*templates_name, template_folder='test'):
     """
     这是一个生成模板列表的函数，可以整合多个模板图片，并返回模板列表。
@@ -66,15 +65,35 @@ def generated_templates(*templates_name, template_folder='test'):
             print(f"Warning: {img_path} not found.")
     return _templates
 
+#'动态模板匹配算法'
+def match_template_dynamic(_templates, interval_time = 0.2, run_time = 30 , threshold=0.97):
+    """
+    这是一个动态模板匹配算法
+    """
+    start_time = time.time()
+    while True:
+        if time.time() - start_time > run_time:
+            print("匹配超时")
+            return None
+        img = np.array(capture_screen())
+        print(type(_templates))
+        result = match_template_multi(img, _templates, threshold=threshold)
+        if result is not None:
+            print(f"匹配成功，模板索引：{result[0]}，位置：{result[1]}")
+            return result
+        time.sleep(interval_time)
+        print("匹配中...")
+        print("剩余时间：{}".format(run_time - (time.time() - start_time)))
 
 
 
 if __name__ == '__main__':
-    screenshot = cv2.imread('test/screenshot.png')
-    templ = cv2.imread('test/into_the_game.png')
-    print(match_template(screenshot, templ))
+    # screenshot = cv2.imread('test/screenshot.png')
+    # templ = cv2.imread('test/into_the_game.png')
+    # print(match_template(screenshot, templ))
     templates = generated_templates( 'into_the_game.png','close.png')
-    index, position = match_template_multi(screenshot, templates, display=True)
-    print(index, position)
+    # index, position = match_template_multi(screenshot, templates, display=True)
+    # print(index, position)
+    match_template_dynamic(templates)
 
 
