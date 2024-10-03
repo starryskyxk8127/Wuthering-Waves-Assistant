@@ -2,7 +2,7 @@
 这个是一个项目注释!
 """
 from matche_template import*
-from capture_screen import*
+from interaction import*
 from launcher import*
 
 if __name__ == '__main__':
