@@ -3,8 +3,31 @@ import time
 import numpy as np
 from interaction import*
 
-#'最基本的模板匹配算法'
-def match_template(img, template,threshold = 0.97 , display=False):
+#'用于计算目标中心坐标'
+def calculate_center(position):
+    """
+    这是一个计算目标中心坐标的函数
+    """
+    center_x = (position[0][0] + position[1][0]) // 2
+    center_y = (position[0][1] + position[1][1]) // 2
+    return center_x, center_y
+
+def generated_templates(*templates_name, template_folder='source/templates'):
+    """
+    这是一个生成模板列表的函数，可以整合多个模板图片，并返回模板列表。
+    """
+    _templates = []
+    for template_name in templates_name:
+        img_path = f"{template_folder}/{template_name}"
+        img = cv2.imread(img_path)
+        if img is not None:
+            _templates.append(img)
+        else:
+            print(f"Warning: {img_path} not found.")
+    return _templates
+
+#'单模板单目标匹配算法'
+def match_template_single(img, template, threshold = 0.9, display=False):
     """
     这是一个模板匹配算法的实现，可以用来查找图像中的特定区域。
     :param img: 图像
@@ -29,7 +52,7 @@ def match_template(img, template,threshold = 0.97 , display=False):
         return None
 
 #'多模板单目标匹配算法'
-def match_template_multi(img, _templates, threshold=0.97, display=False):
+def match_template_multi(img, _templates, threshold=0.9, display=False):
     """
     这是一个多目标模板匹配算法的实现，可以用来查找图像中的其中一个模板。
     匹配顺序按templates（列表形式）中模板的顺序。
@@ -51,22 +74,26 @@ def match_template_multi(img, _templates, threshold=0.97, display=False):
     print("找不到匹配的模板")
     return None
 
-def generated_templates(*templates_name, template_folder='test'):
+#'动态单模板单目标匹配算法'
+def match_template_single_dynamic(_template, interval_time = 0.2, run_time = 30, threshold=0.9):
     """
-    这是一个生成模板列表的函数，可以整合多个模板图片，并返回模板列表。
+    这是一个动态模板匹配算法
     """
-    _templates = []
-    for template_name in templates_name:
-        img_path = f"{template_folder}/{template_name}"
-        img = cv2.imread(img_path)
-        if img is not None:
-            _templates.append(img)
-        else:
-            print(f"Warning: {img_path} not found.")
-    return _templates
+    start_time = time.time()
+    while True:
+        if time.time() - start_time > run_time:
+            print("匹配超时")
+            return None
+        img = np.array(capture_screen())
+        result = match_template_single(img, _template, threshold=threshold)
+        if result is not None:
+            print(f"匹配成功，位置：{result}")
+            return calculate_center(result)
+        time.sleep(interval_time)
+        print("匹配中...")
 
-#'动态模板匹配算法'
-def match_template_dynamic(_templates, interval_time = 0.2, run_time = 30 , threshold=0.97):
+#'动态多模板单目标匹配算法'
+def match_template_multi_dynamic(_templates, interval_time = 0.2, run_time = 30, threshold=0.9):
     """
     这是一个动态模板匹配算法
     """
@@ -80,20 +107,11 @@ def match_template_dynamic(_templates, interval_time = 0.2, run_time = 30 , thre
         result = match_template_multi(img, _templates, threshold=threshold)
         if result is not None:
             print(f"匹配成功，模板索引：{result[0]}，位置：{result[1]}")
-            return result
+            return result[0], calculate_center(result[1])
         time.sleep(interval_time)
         print("匹配中...")
         print("剩余时间：{}".format(run_time - (time.time() - start_time)))
 
 
-
 if __name__ == '__main__':
-    # screenshot = cv2.imread('test/screenshot.png')
-    # templ = cv2.imread('test/into_the_game.png')
-    # print(match_template(screenshot, templ))
-    templates = generated_templates( 'into_the_game.png','close.png')
-    # index, position = match_template_multi(screenshot, templates, display=True)
-    # print(index, position)
-    match_template_dynamic(templates)
-
-
+    index, position = match_template_multi_dynamic(generated_templates('into_the_game.png', 'close.png'))
