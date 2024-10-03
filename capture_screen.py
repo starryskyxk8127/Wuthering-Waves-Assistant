@@ -3,10 +3,9 @@ import os
 from datetime import datetime
 def capture_screen(folder_path = "None"):
     """
-    捕获并保存屏幕截图。
+    捕获屏幕图像。
 
     使用Pyautogui库来捕获当前屏幕，并将截图保存到指定文件夹中（可选）
-
     返回:
     返回捕获的截图对象。
     """
