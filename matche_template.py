@@ -12,13 +12,6 @@ def match_template(img, template,threshold = 0.97 , display=False):
     """
     result = cv2.matchTemplate(img,template,cv2.TM_CCOEFF_NORMED)
     minvalue,maxvalue,minloc,maxloc = cv2.minMaxLoc(result)
-    # print("result:", result)
-    # print("minValue:", minvalue)
-    # print("maxValue:", maxvalue)
-    # print("minLoc:", minloc)
-    # print("maxLoc:", maxloc)
-    # print("threshold:", threshold)
-    # print(maxvalue > threshold)
     if maxvalue > threshold:
         point1 = maxloc
         point2 = (point1[0] + template.shape[1], point1[1] + template.shape[0])
@@ -29,11 +22,59 @@ def match_template(img, template,threshold = 0.97 , display=False):
             cv2.destroyAllWindows()
         return [point1, point2]
     else:
-        print("No match found")
+        print("找不到匹配的模板")
         return None
+
+import cv2
+import numpy as np
+import time
+
+def match_template_multi(img, _templates, threshold=0.97, display=False):
+    """
+    这是一个多目标模板匹配算法的实现，可以用来查找图像中的其中一个模板。
+    匹配顺序按templates（列表形式）中模板的顺序。
+    如其中有一个模板匹配成功则返回该模板在列表的索引和该模板在图像中的位置。
+    """
+    for i, templ in enumerate(_templates):
+        result = cv2.matchTemplate(img, templ, cv2.TM_CCOEFF_NORMED)
+        minvalue, maxvalue, minloc, maxloc = cv2.minMaxLoc(result)
+        if maxvalue > threshold:
+            point1 = maxloc
+            point2 = (point1[0] + templ.shape[1], point1[1] + templ.shape[0])
+            if display:
+                cv2.rectangle(img, point1, point2, (0, 0, 255), 2)
+                cv2.imshow('img', img)
+                cv2.waitKey(0)
+                cv2.destroyAllWindows()
+            return i ,[point1, point2]
+
+    print("找不到匹配的模板")
+    return None
+
+
+def generated_templates(*templates_name, template_folder='test'):
+    """
+    这是一个生成模板列表的函数，可以整合多个模板图片，并返回模板列表。
+    """
+    _templates = []
+    for template_name in templates_name:
+        img_path = f"{template_folder}/{template_name}"
+        img = cv2.imread(img_path)
+        if img is not None:
+            _templates.append(img)
+        else:
+            print(f"Warning: {img_path} not found.")
+    return _templates
+
+
 
 
 if __name__ == '__main__':
     screenshot = cv2.imread('test/screenshot.png')
     templ = cv2.imread('test/into_the_game.png')
     print(match_template(screenshot, templ))
+    templates = generated_templates( 'into_the_game.png','close.png')
+    index, position = match_template_multi(screenshot, templates, display=True)
+    print(index, position)
+
+
