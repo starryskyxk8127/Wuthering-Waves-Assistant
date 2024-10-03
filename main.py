@@ -3,6 +3,9 @@
 """
 from matche_template import*
 from capture_screen import*
+from launcher import*
 
 if __name__ == '__main__':
-    pass
+    start_as_admin()
+    game_path = r"D:\Wuthering Waves\launcher.exe"
+    launched_games(game_path)
