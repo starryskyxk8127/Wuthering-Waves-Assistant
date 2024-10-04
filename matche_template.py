@@ -39,7 +39,7 @@ def generated_templates(*templates_name, template_folder='source/templates'):
 
 
 #'单模板单目标匹配算法' ！！！未测试
-def match_template_single(img, template_name, template_folder = "source/templates",threshold = 0.9, display=False):
+def match_template_single(img, template_name, template_folder = "source/templates",threshold = 0.8, display=False):
     """
     这是一个模板匹配算法的实现，可以用来查找图像中的特定区域。
     :param template_folder: 模板位置
@@ -71,7 +71,7 @@ def match_template_single(img, template_name, template_folder = "source/template
     else:
         print(f"Warning: 找不到 {template_name} 模板.")
 #'多模板单目标匹配算法'
-def match_template_multi(img, _templates, threshold=0.9, display=False):
+def match_template_multi(img, _templates, threshold=0.8, display=False):
     """
     这是一个多目标模板匹配算法的实现，可以用来查找图像中的其中一个模板。
     匹配顺序按templates（列表形式）中模板的顺序。
@@ -94,7 +94,7 @@ def match_template_multi(img, _templates, threshold=0.9, display=False):
     return None
 
 #'动态单模板单目标匹配算法' ！！！未测试
-def match_template_single_dynamic(template_name, interval_time = 0.2, run_time = 30, threshold=0.9):
+def match_template_single_dynamic(template_name, interval_time = 0.2, run_time = 30, threshold=0.8):
     """
     这是一个动态模板匹配算法
     """
@@ -113,7 +113,7 @@ def match_template_single_dynamic(template_name, interval_time = 0.2, run_time =
         print("匹配中...")
 
 #'动态多模板单目标匹配算法'
-def match_template_multi_dynamic(_templates, interval_time = 0.2, run_time = 30, threshold=0.9):
+def match_template_multi_dynamic(_templates, interval_time = 0.2, run_time = 30, threshold=0.8):
     """
     这是一个动态模板匹配算法
     """
