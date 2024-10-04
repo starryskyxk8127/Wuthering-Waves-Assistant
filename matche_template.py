@@ -163,5 +163,5 @@ if __name__ == '__main__':
 
     # # 测试match_template_multi_dynamic函数
     # templates = generated_templates( 'launcher_close.png',"into_the_game.png","close.png")
-    # result = match_template_multi_dynamic(templates, threshold=0.9)
+    # result = match_template_multi_dynamic(templates, threshold=0.9,run_time=10, interval_time=0.5)
     # print(result)
