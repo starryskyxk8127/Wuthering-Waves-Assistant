@@ -3,3 +3,4 @@ venv/
 cache/
 test/
 __pycache__/
+log.txt
