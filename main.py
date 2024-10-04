@@ -9,4 +9,4 @@ if __name__ == '__main__':
     start_as_admin()
     game_path = r"D:\Wuthering Waves\launcher.exe"
     launched_games(game_path)
-    match_template_single_dynamic()
+    
