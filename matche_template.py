@@ -161,7 +161,7 @@ if __name__ == '__main__':
     # position = match_template_single_dynamic('into_the_game.png', threshold=0.9, run_time=10, interval_time=0.5)
     # print(position)
 
-    # # 测试match_template_multi_dynamic函数
-    # templates = generated_templates( 'launcher_close.png',"into_the_game.png","close.png")
-    # result = match_template_multi_dynamic(templates, threshold=0.9,run_time=10, interval_time=0.5)
-    # print(result)
+    # 测试match_template_multi_dynamic函数
+    templates = generated_templates( 'launcher_close.png',"into_the_game.png","close.png")
+    result = match_template_multi_dynamic(templates, threshold=0.9,run_time=10, interval_time=0.5)
+    print(result)
