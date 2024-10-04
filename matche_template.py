@@ -1,7 +1,7 @@
 import cv2
 import time
 import numpy as np
-from interaction import*
+from screenshot import*
 
 # warning: 后两个动态匹配算法已经和前面两个算法绑定 不要轻易修改！！！
 # warning: 后两个动态匹配算法已经和前面两个算法绑定 不要轻易修改！！！
