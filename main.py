@@ -176,6 +176,15 @@ def test2():
     # time.sleep(1)
     # pg.hotkey("alt","f4")
 
+def close_program():
+    os.system('%s%s' % ("taskkill /F /IM ",'"KRInstallExternal.exe"'))
+    os.system('%s%s' % ("taskkill /F /IM ",'"launcher.exe"'))
+    os.system('%s%s' % ("taskkill /F /IM ",'"Wuthering Waves.exe"'))
+    os.system('%s%s' % ("taskkill /F /IM ",'"Client-Win64-Shipping.exe"'))
+    os.system('%s%s' % ("taskkill /F /IM ",'"March7th Launcher.exe"'))
+    os.system('%s%s' % ("taskkill /F /IM ",'"StarRail.exe"'))
+    # os.system('%s%s' % ("taskkill /F /IM ","March7th Assistant"))
+
 
 
 if __name__ == '__main__':
@@ -183,8 +192,17 @@ if __name__ == '__main__':
     screen_size()
     print("程序将在10秒后开始运行......")
     time.sleep(10)
-    test1() #屎山
-    test2()
+    times = 0
+    while times <  10:
+        test1()  # 屎山
+        test2()
+        if status == "error":
+            close_program()
+        elif status == "ok":
+            break
+        times += 1
+        print("第{}次运行".format(times))
+        time.sleep(10)
     input("Press Enter to exit...")
 
 
