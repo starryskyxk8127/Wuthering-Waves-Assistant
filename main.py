@@ -68,6 +68,8 @@ def test1():
     pg.click(match_template_single_dynamic("receive.png",run_time=3))
     logger.info("Clicked receive")
     time.sleep(1)
+    pg.click(match_template_single_dynamic("cancel.png",run_time=3)) #如果超出每周经验上限就取消领取
+    time.sleep(1)
     pg.click(match_template_single_dynamic("pioneer_podcast(2.png"))
     logger.info("Clicked pioneer podcast(2)")
     time.sleep(1)
@@ -118,6 +120,8 @@ def test1():
     pg.click(match_template_single_dynamic("receive.png",run_time=3))
     logger.info("Clicked receive")
     time.sleep(1)
+    pg.click(match_template_single_dynamic("cancel.png",run_time=3)) #如果超出每周经验上限就取消领取
+    time.sleep(1)
     pg.click(match_template_single_dynamic("pioneer_podcast(2.png"))
     logger.info("Clicked pioneer podcast(2)")
     time.sleep(1)
@@ -135,14 +139,52 @@ def test1():
     time.sleep(10)
     pg.hotkey("alt","f4")
     logger.info("Alt+F4")
-    input("Press Enter to exit...")
+    print("Press Enter to exit...")
+    time.sleep(10)
+
+def test2():
+    logger.add("log.txt", rotation="10 MB", level="INFO")
+    game_path = r"D:\App\usefultools\March7thAssistant_v2.4.0_full\March7thAssistant_v2.4.0_full\March7th Launcher.exe"
+    logger.info("Start the March7th assistant")
+    launched_games(game_path)
+    logger.info("Assistant launched")
+    time.sleep(3)
+    pg.moveTo(1920/2,1080/2)
+    logger.info("Move to center")
+    time.sleep(1)
+    pg.click(match_template_single_dynamic("March7th.png"))
+    logger.info("Clicked March7th")
+    time.sleep(600)
+    pg.hotkey("alt","f4")
+    logger.info("Alt+F4")
+    time.sleep(1)
+    pg.hotkey("alt","f4")
+    logger.info("Alt+F4")
+    print("Press Enter to exit...")
+    time.sleep(10)
+
+    # launched_games(game_path)
+    # logger.info("Assistant launched")
+    # time.sleep(3)
+    # pg.moveTo(1920/2,1080/2)
+    # logger.info("Move to center")
+    # time.sleep(1)
+    # pg.click(match_template_single_dynamic("launch_game.png"))
+    # logger.info("Clicked launch game")
+    # time.sleep(20)
+    #
+    # time.sleep(1)
+    # pg.hotkey("alt","f4")
 
 
 
 if __name__ == '__main__':
     start_as_admin()
     screen_size()
-    game_path = r"D:\Wuthering Waves\launcher.exe"
 
     test1() #屎山
+    test2()
+    input("Press Enter to exit...")
+
+
     
