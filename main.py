@@ -189,6 +189,17 @@ if __name__ == '__main__':
     os.system('%s%s' % ("taskkill /F /IM ",'"Wuthering Waves.exe"'))
     os.system('%s%s' % ("taskkill /F /IM ",'"Client-Win64-Shipping.exe"'))
     test2()
+    os.system('%s%s' % ("taskkill /F /IM ",'"March7th Launcher.exe"'))
+    os.system('%s%s' % ("taskkill /F /IM ",'"StarRail.exe"'))
+    time.sleep(10)
+    test1() #屎山
+    os.system('%s%s' % ("taskkill /F /IM ",'"KRInstallExternal.exe"'))
+    os.system('%s%s' % ("taskkill /F /IM ",'"launcher.exe"'))
+    os.system('%s%s' % ("taskkill /F /IM ",'"Wuthering Waves.exe"'))
+    os.system('%s%s' % ("taskkill /F /IM ",'"Client-Win64-Shipping.exe"'))
+    test2()
+    os.system('%s%s' % ("taskkill /F /IM ",'"March7th Launcher.exe"'))
+    os.system('%s%s' % ("taskkill /F /IM ",'"StarRail.exe"'))
     input("Press Enter to exit...")
 
 
