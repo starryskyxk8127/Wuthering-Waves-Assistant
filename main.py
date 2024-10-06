@@ -181,7 +181,8 @@ def test2():
 if __name__ == '__main__':
     start_as_admin()
     screen_size()
-
+    print("程序将在10秒后开始运行......")
+    time.sleep(10)
     test1() #屎山
     test2()
     input("Press Enter to exit...")
