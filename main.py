@@ -184,6 +184,10 @@ if __name__ == '__main__':
     print("程序将在10秒后开始运行......")
     time.sleep(10)
     test1() #屎山
+    os.system('%s%s' % ("taskkill /F /IM ",'"KRInstallExternal.exe"'))
+    os.system('%s%s' % ("taskkill /F /IM ",'"launcher.exe"'))
+    os.system('%s%s' % ("taskkill /F /IM ",'"Wuthering Waves.exe"'))
+    os.system('%s%s' % ("taskkill /F /IM ",'"Client-Win64-Shipping.exe"'))
     test2()
     input("Press Enter to exit...")
 
